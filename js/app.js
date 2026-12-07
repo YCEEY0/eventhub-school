@@ -93,6 +93,9 @@ const translations = {
     msg_waitlist: "Added to the waitlist.",
     msg_created: "Event published successfully!",
     msg_error: "Supabase connection error.",
+    msg_invalid_name: "Enter exactly 2 names with letters only (e.g. Ivan Ivanov).",
+    msg_invalid_class: "Invalid class! Enter a number from 1 to 12 and 1 letter (e.g. 10A).",
+    msg_duplicate: "You are already registered for this event!",
     footer_text: "EventHub School © 2026 • Maxim & Kristian (10th Grade)"
   }
 };
