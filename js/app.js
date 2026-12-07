@@ -419,13 +419,6 @@ document.getElementById("reg-form")?.addEventListener("submit", async (e) => {
   showToast(status === "confirmed" ? t.msg_confirmed : t.msg_waitlist, status === "confirmed" ? "success" : "warning");
   await fetchEvents();
 });
-
-  if (insErr) {
-    console.error(insErr);
-    showToast(translations[currentLang].msg_error, "error");
-    return;
-  }
-
 /* --- Филтри и търсене --- */
 document.getElementById("search-input")?.addEventListener("input", renderEvents);
 document.getElementById("sort-select")?.addEventListener("change", renderEvents);
