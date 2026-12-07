@@ -94,7 +94,19 @@ const translations = {
   }
 };
 
-let VENUES = [];
+let VENUES = [
+  { id: "300", name: "Стая 300", room_number: "300" },
+  { id: "301", name: "Стая 301", room_number: "301" },
+  { id: "302", name: "Стая 302", room_number: "302" },
+  { id: "303", name: "Стая 303", room_number: "303" },
+  { id: "304", name: "Стая 304", room_number: "304" },
+  { id: "305", name: "Стая 305", room_number: "305" },
+  { id: "306", name: "Стая 306", room_number: "306" },
+  { id: "307", name: "Стая 307", room_number: "307" },
+  { id: "308", name: "Стая 308", room_number: "308" },
+  { id: "309", name: "Стая 309", room_number: "309" },
+  { id: "310", name: "Стая 310", room_number: "310" }
+];
 let cachedEvents = [];
 let currentLang = localStorage.getItem("lang") || "bg";
 let currentTheme = localStorage.getItem("theme") || "light";
@@ -192,7 +204,9 @@ function updateStats(events) {
 /* --- Зареждане от Supabase --- */
 async function fetchVenues() {
   const { data, error } = await supabase.from("venues").select("*").order("id");
-  if (!error && data) VENUES = data;
+  if (!error && data && data.length > 0) {
+    VENUES = data;
+  }
 }
 
 async function fetchEvents() {
