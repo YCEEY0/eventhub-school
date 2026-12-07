@@ -426,14 +426,6 @@ document.getElementById("reg-form")?.addEventListener("submit", async (e) => {
     return;
   }
 
-  closeRegModal();
-  e.target.reset();
-
-  const t = translations[currentLang];
-  showToast(status === "confirmed" ? t.msg_confirmed : t.msg_waitlist, status === "confirmed" ? "success" : "warning");
-  await fetchEvents();
-});
-
 /* --- Филтри и търсене --- */
 document.getElementById("search-input")?.addEventListener("input", renderEvents);
 document.getElementById("sort-select")?.addEventListener("change", renderEvents);
