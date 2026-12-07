@@ -1,57 +1,51 @@
--- 1. Таблица за зали / места (родителска таблица)
-CREATE TABLE venues (
+-- 1. Места (venues)
+CREATE TABLE IF NOT EXISTS venues (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   name TEXT NOT NULL,
-  location TEXT NOT NULL,
-  capacity INT NOT NULL CHECK (capacity > 0)
+  max_capacity INT NOT NULL CHECK (max_capacity > 0)
 );
 
--- 2. Таблица за събития (свързана с venues)
-CREATE TABLE events (
+-- 2. Събития (events)
+CREATE TABLE IF NOT EXISTS events (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   title TEXT NOT NULL,
-  description TEXT,
-  event_date TIMESTAMP NOT NULL,
-  category TEXT NOT NULL,
-  venue_id BIGINT NOT NULL REFERENCES venues(id) ON DELETE RESTRICT,
-  max_participants INT NOT NULL CHECK (max_participants > 0),
-  created_at TIMESTAMP DEFAULT NOW()
+  venue_id BIGINT REFERENCES venues(id) ON DELETE RESTRICT,
+  capacity INT NOT NULL CHECK (capacity > 0),
+  event_date TIMESTAMPTZ NOT NULL,
+  registration_deadline TIMESTAMPTZ NOT NULL,
+  status TEXT NOT NULL DEFAULT 'published' CHECK (status IN ('published', 'cancelled'))
 );
 
--- 3. Таблица за записвания (свързана с events)
-CREATE TABLE registrations (
+-- 3. Записвания (registrations)
+CREATE TABLE IF NOT EXISTS registrations (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   event_id BIGINT NOT NULL REFERENCES events(id) ON DELETE CASCADE,
-  student_name TEXT NOT NULL,
-  student_class TEXT NOT NULL,
-  status TEXT NOT NULL CHECK (status IN ('confirmed', 'waitlist')),
-  created_at TIMESTAMP DEFAULT NOW()
+  user_email TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('confirmed', 'waitlisted', 'cancelled')),
+  registered_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (event_id, user_email)
 );
 
--- Включване на RLS защита за всички таблици
+-- Включване на RLS (Row Level Security)
 ALTER TABLE venues ENABLE ROW LEVEL SECURITY;
 ALTER TABLE events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE registrations ENABLE ROW LEVEL SECURITY;
 
--- Политики за Етап 2 (четене и добавяне през браузър за прототипа; в Етап 3 ще се ограничи с Auth)
-CREATE POLICY "Public read venues" ON venues FOR SELECT TO anon USING (true);
-CREATE POLICY "Public read events" ON events FOR SELECT TO anon USING (true);
-CREATE POLICY "Public insert events" ON events FOR INSERT TO anon WITH CHECK (true);
-CREATE POLICY "Public read registrations" ON registrations FOR SELECT TO anon USING (true);
-CREATE POLICY "Public insert registrations" ON registrations FOR INSERT TO anon WITH CHECK (true);
+-- Политики за четене и запис (демо за Етап 3 — без лични данни)
+CREATE POLICY "Public read venues" ON venues FOR SELECT USING (true);
+CREATE POLICY "Public read events" ON events FOR SELECT USING (true);
+CREATE POLICY "Public insert events" ON events FOR INSERT WITH CHECK (capacity > 0);
+CREATE POLICY "Public delete events" ON events FOR DELETE USING (true);
 
--- Тестови данни (първо в родителските таблици)
-INSERT INTO venues (name, location, capacity) VALUES
-  ('Актова зала', 'Етаж 2, крило А', 120),
-  ('Компютърен кабинет 304', 'Етаж 3, крило Б', 24),
-  ('Физкултурен салон', 'Партер', 80);
+CREATE POLICY "Public read registrations" ON registrations FOR SELECT USING (true);
+CREATE POLICY "Public insert registrations" ON registrations FOR INSERT WITH CHECK (true);
+CREATE POLICY "Public update registrations" ON registrations FOR UPDATE USING (true);
 
-INSERT INTO events (title, description, event_date, category, venue_id, max_participants) VALUES
-  ('Училищен хакатон 2026', 'Отборно програмиране за 9-12 клас.', '2026-12-05 10:00:00', 'tech', 2, 2),
-  ('Коледен благотворителен концерт', 'Музикална програма на ученическите клубове.', '2026-12-18 17:30:00', 'culture', 1, 100),
-  ('Турнир по волейбол', 'Междукласен турнир за купата на училището.', '2026-12-12 14:00:00', 'sport', 3, 40);
+-- Тестови данни
+INSERT INTO venues (name, max_capacity) VALUES
+  ('Аула', 100),
+  ('Зала 204', 20);
 
-INSERT INTO registrations (event_id, student_name, student_class, status) VALUES
-  (1, 'Иван Петров', '10А', 'confirmed'),
-  (1, 'Мария Георгиева', '10Б', 'confirmed'),
-  (2, 'Георги Димитров', '11В', 'confirmed');
+INSERT INTO events (title, venue_id, capacity, event_date, registration_deadline) VALUES
+  ('Хакатон по програмиране', 2, 2, NOW() + INTERVAL '7 days', NOW() + INTERVAL '6 days'),
+  ('Турнир по шах', 1, 3, NOW() + INTERVAL '10 days', NOW() + INTERVAL '9 days');
