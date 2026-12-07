@@ -352,17 +352,48 @@ document.getElementById("reg-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!selectedEventForReg) return;
 
-  const student_name = document.getElementById("reg-name").value.trim();
-  const student_class = document.getElementById("reg-class").value.trim();
+  const t = translations[currentLang];
+  const student_name = document.getElementById("reg-name").value.trim().replace(/\s+/g, " ");
+  const rawClass = document.getElementById("reg-class").value.trim();
 
-  // Алгоритъм: проверка на актуалния брой потвърдени в Supabase
+  // 1. Проверка за точно 2 имена (само букви, минимум по 2 букви всяко)
+  const nameRegex = /^[А-Яа-яA-Za-z]{2,}\s+[А-Яа-яA-Za-z]{2,}$/;
+  if (!nameRegex.test(student_name)) {
+    showToast(t.msg_invalid_name, "error");
+    return;
+  }
+
+  // 2. Проверка за клас: число от 1 до 12 + точно 1 буква (напр. 10А, 5б, 12В)
+  const classRegex = /^(1[0-2]|[1-9])\s*[А-Яа-яA-Za-z]$/;
+  if (!classRegex.test(rawClass)) {
+    showToast(t.msg_invalid_class, "error");
+    return;
+  }
+
+  // Нормализиране на класа (напр. "10 а" -> "10А")
+  const student_class = rawClass.replace(/\s+/g, "").toUpperCase();
+
+  // Взимаме текущите записи за това събитие
   const { data: regs, error: countErr } = await supabase
     .from("registrations")
-    .select("status")
+    .select("student_name, student_class, status")
     .eq("event_id", selectedEventForReg.id);
 
   if (countErr) {
-    showToast(translations[currentLang].msg_error, "error");
+    showToast(t.msg_error, "error");
+    return;
+  }
+
+  // 3. Проверка дали същият ученик вече е записан за това събитие
+  const normName = student_name.toLowerCase();
+  const alreadyRegistered = (regs || []).some((r) => {
+    const existingName = (r.student_name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    const existingClass = (r.student_class || "").replace(/\s+/g, "").toUpperCase();
+    return existingName === normName && existingClass === student_class;
+  });
+
+  if (alreadyRegistered) {
+    showToast(t.msg_duplicate, "error");
     return;
   }
 
@@ -375,6 +406,19 @@ document.getElementById("reg-form")?.addEventListener("submit", async (e) => {
     student_class,
     status
   });
+
+  if (insErr) {
+    console.error(insErr);
+    showToast(t.msg_error, "error");
+    return;
+  }
+
+  closeRegModal();
+  e.target.reset();
+
+  showToast(status === "confirmed" ? t.msg_confirmed : t.msg_waitlist, status === "confirmed" ? "success" : "warning");
+  await fetchEvents();
+});
 
   if (insErr) {
     console.error(insErr);
