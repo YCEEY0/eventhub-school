@@ -1,104 +1,84 @@
-const translations = {
+export const translations = {
   bg: {
-    brand: "EventHub School",
-    navHome: "Събития",
-    navAdd: "Добави събитие",
-    heroTitle: "Предстоящи училищни събития",
-    heroSubtitle: "Разгледай календара, филтрирай по категория и се запиши с един клик.",
-    searchPlaceholder: "Търси събитие...",
-    allCategories: "Всички категории",
-    catTech: "Технологии",
-    catCulture: "Култура",
-    catSport: "Спорт",
-    dateLabel: "Дата",
-    venueLabel: "Зала",
-    spotsLabel: "Места",
-    waitlistTag: "Списък на чакащите",
-    registerBtn: "Запиши се",
-    joinWaitlistBtn: "Запиши се в чакащи",
-    addTitle: "Създай ново събитие",
-    labelTitle: "Заглавие на събитието",
-    labelDesc: "Описание",
-    labelDate: "Дата и час",
-    labelCategory: "Категория",
-    labelVenue: "Зала / Кабинет",
-    labelMax: "Макс. участници",
-    submitBtn: "Запази събитието",
-    noEvents: "Няма намерени събития.",
-    errorLoad: "Грешка при зареждане на данните от Supabase.",
-    errorSave: "Грешка при записване.",
-    eventCreated: "Събитието е добавено успешно!",
-    promptName: "Въведете вашето име:",
-    promptClass: "Въведете вашия клас (напр. 10А):",
-    savedConfirmed: "Успешно се записахте за събитието!",
-    savedWaitlist: "Местата са заети — добавени сте в списъка на чакащите!"
+    nav_events: "Събития",
+    nav_add: "Добави събитие",
+    hero_title: "Училищни събития на едно място",
+    hero_sub: "Открий предстоящи работилници, турнири и клубове. Запиши се с един клик и следи свободните места в реално време.",
+    stat_events: "Активни събития",
+    stat_regs: "Записани ученици",
+    stat_spots: "Свободни места",
+    stat_venues: "Училищни зали",
+    search_placeholder: "Търси по заглавие или описание...",
+    sort_date: "Сортирай: Най-скорошни",
+    sort_spots: "Сортирай: Най-много свободни места",
+    cat_all: "Всички",
+    cat_tech: "Технологии",
+    cat_culture: "Култура",
+    cat_sport: "Спорт",
+    btn_register: "Запиши се",
+    btn_waitlist: "Списък с чакащи",
+    status_open: "Свободни места",
+    status_full: "Пълно (Чакащи)",
+    spots_label: "Заети места",
+    add_title: "Създай ново събитие",
+    preview_title: "Преглед на живо",
+    lbl_title: "Заглавие на събитието",
+    lbl_desc: "Описание",
+    lbl_date: "Дата и час",
+    lbl_category: "Категория",
+    lbl_venue: "Зала / Локация",
+    lbl_capacity: "Максимум участници",
+    btn_submit: "Публикувай събитието",
+    modal_title: "Записване за събитие",
+    lbl_student_name: "Твоето име и фамилия",
+    lbl_student_class: "Клас (напр. 10А)",
+    btn_confirm_reg: "Потвърди записването",
+    msg_loading: "Зареждане на събитията...",
+    msg_empty: "Няма намерени събития по тези критерии.",
+    msg_confirmed: "Успешно се записа за събитието!",
+    msg_waitlist: "Местата са заети. Добавен си в списъка с чакащи!",
+    msg_created: "Събитието беше създадено успешно!",
+    footer_text: "EventHub School © 2026 • Максим & Кристиан (10. клас) • MIT License"
   },
   en: {
-    brand: "EventHub School",
-    navHome: "Events",
-    navAdd: "Add Event",
-    heroTitle: "Upcoming School Events",
-    heroSubtitle: "Browse the calendar, filter by category, and register in one click.",
-    searchPlaceholder: "Search events...",
-    allCategories: "All categories",
-    catTech: "Technology",
-    catCulture: "Culture",
-    catSport: "Sports",
-    dateLabel: "Date",
-    venueLabel: "Venue",
-    spotsLabel: "Spots",
-    waitlistTag: "Waitlist",
-    registerBtn: "Register",
-    joinWaitlistBtn: "Join Waitlist",
-    addTitle: "Create New Event",
-    labelTitle: "Event Title",
-    labelDesc: "Description",
-    labelDate: "Date & Time",
-    labelCategory: "Category",
-    labelVenue: "Venue / Room",
-    labelMax: "Max Participants",
-    submitBtn: "Save Event",
-    noEvents: "No events found.",
-    errorLoad: "Failed to load data from Supabase.",
-    errorSave: "Failed to save data.",
-    eventCreated: "Event created successfully!",
-    promptName: "Enter your name:",
-    promptClass: "Enter your class (e.g. 10A):",
-    savedConfirmed: "You are successfully registered!",
-    savedWaitlist: "Event is full — you have been added to the waitlist!"
+    nav_events: "Events",
+    nav_add: "Add Event",
+    hero_title: "School Events in One Place",
+    hero_sub: "Discover upcoming workshops, tournaments, and clubs. Register in one click and track live seat availability.",
+    stat_events: "Active Events",
+    stat_regs: "Registered Students",
+    stat_spots: "Available Spots",
+    stat_venues: "School Venues",
+    search_placeholder: "Search by title or description...",
+    sort_date: "Sort: Soonest first",
+    sort_spots: "Sort: Most spots available",
+    cat_all: "All",
+    cat_tech: "Tech",
+    cat_culture: "Culture",
+    cat_sport: "Sport",
+    btn_register: "Register Now",
+    btn_waitlist: "Join Waitlist",
+    status_open: "Spots Open",
+    status_full: "Full (Waitlist)",
+    spots_label: "Capacity",
+    add_title: "Create New Event",
+    preview_title: "Live Card Preview",
+    lbl_title: "Event Title",
+    lbl_desc: "Description",
+    lbl_date: "Date & Time",
+    lbl_category: "Category",
+    lbl_venue: "Venue / Room",
+    lbl_capacity: "Max Participants",
+    btn_submit: "Publish Event",
+    modal_title: "Event Registration",
+    lbl_student_name: "Your Full Name",
+    lbl_student_class: "Class (e.g. 10A)",
+    btn_confirm_reg: "Confirm Registration",
+    msg_loading: "Loading events...",
+    msg_empty: "No events match your filters.",
+    msg_confirmed: "Successfully registered for the event!",
+    msg_waitlist: "Event is full. You have been added to the waitlist!",
+    msg_created: "Event created successfully!",
+    footer_text: "EventHub School © 2026 • Maxim & Kristian (10th Grade) • MIT License"
   }
 };
-
-let currentLang = localStorage.getItem("lang") || "bg";
-
-export function t(key) {
-  return translations[currentLang][key] || key;
-}
-
-export function applyTranslations() {
-  document.documentElement.lang = currentLang;
-
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    el.placeholder = t(el.dataset.i18nPlaceholder);
-  });
-
-  const btn = document.getElementById("languageToggle");
-  if (btn) btn.textContent = currentLang === "bg" ? "EN" : "BG";
-}
-
-export function initLanguage(onChangeCallback) {
-  applyTranslations();
-  const btn = document.getElementById("languageToggle");
-  if (btn) {
-    btn.addEventListener("click", () => {
-      currentLang = currentLang === "bg" ? "en" : "bg";
-      localStorage.setItem("lang", currentLang);
-      applyTranslations();
-      if (onChangeCallback) onChangeCallback();
-    });
-  }
-}
