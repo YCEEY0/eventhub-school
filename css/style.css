@@ -795,3 +795,50 @@ body {
   .search-box input { width: 160px; }
   .search-box input:focus { width: 180px; }
 }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.logout-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(249, 115, 22, 0.55);
+  background: rgba(249, 115, 22, 0.14);
+  color: #fb923c;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.logout-pill-btn:hover {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-color: #f97316;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.user-badge {
+  font-size: 0.78rem;
+  color: var(--muted, #9ca3af);
+  margin-left: 0.25rem;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .logout-pill-btn {
+  color: #ea580c;
+  background: rgba(249, 115, 22, 0.1);
+}
+
+[data-theme="light"] .logout-pill-btn:hover {
+  color: #ffffff;
+}
