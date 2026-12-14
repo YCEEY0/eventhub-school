@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventHub — Вход</title>
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-card" aria-labelledby="app-title">
+      <!-- Кръгла златна емблема отгоре -->
+      <div class="brand-coin" aria-hidden="true">
+        <span>EH</span>
+      </div>
+
+      <h1 id="app-title" class="brand-title">EventHub</h1>
+      <p id="app-subtitle" class="brand-subtitle">
+        Влез, за да управляваш и да се записваш за училищни събития.
+      </p>
+
+      <form id="auth-form" class="auth-form" novalidate>
+        <div class="input-group">
+          <label for="email-input" id="lbl-email">EMAIL</label>
+          <input
+            type="email"
+            id="email-input"
+            autocomplete="email"
+            placeholder="student@school.bg"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="password-input" id="lbl-password">ПАРОЛА</label>
+          <input
+            type="password"
+            id="password-input"
+            autocomplete="current-password"
+            placeholder="••••••"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <div id="auth-feedback" class="feedback hidden" role="alert"></div>
+
+        <!-- Два бутона един до друг: Вход и Регистрация -->
+        <div class="button-row">
+          <button type="submit" id="btn-login" class="btn btn-primary">
+            Вход
+          </button>
+          <button type="button" id="btn-register" class="btn btn-secondary">
+            Регистрация
+          </button>
+        </div>
+
+        <!-- Бутон за демо режим -->
+        <button type="button" id="btn-demo" class="btn btn-demo">
+          Разглеждай в демо режим (без вход)
+        </button>
+      </form>
+
+      <!-- Превключвател BG / EN долу -->
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button type="button" id="lang-bg" class="lang-pill active">BG</button>
+        <button type="button" id="lang-en" class="lang-pill">EN</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
