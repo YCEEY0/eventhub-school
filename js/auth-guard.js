@@ -1,11 +1,16 @@
 import { supabase } from "./supabase-client.js";
 
 (async function protectPage() {
-  const { data } = await supabase.auth.getSession();
-  const session = data?.session;
+  let session = null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    session = data?.session || null;
+  } catch (err) {
+    console.warn("Auth check skipped:", err);
+  }
+
   const isDemo = localStorage.getItem("eventhub_demo") === "true";
 
-  // Ако нито е влязъл, нито е в демо режим -> връща към login страницата
   if (!session && !isDemo) {
     window.location.href = "index.html";
     return;
@@ -13,22 +18,36 @@ import { supabase } from "./supabase-client.js";
 
   const badge = document.getElementById("user-badge");
   const logoutBtn = document.getElementById("logout-btn");
-  const lang = localStorage.getItem("lang") || "bg";
+  const langToggle = document.getElementById("lang-toggle");
 
-  if (badge) {
-    badge.textContent = session?.user?.email
-      ? session.user.email
-      : lang === "en"
-        ? "Demo mode"
-        : "Демо режим";
+  function updateAuthLabels() {
+    const lang = localStorage.getItem("lang") || "bg";
+    if (badge) {
+      badge.textContent = session?.user?.email
+        ? session.user.email
+        : lang === "en"
+          ? "Demo mode"
+          : "Демо режим";
+    }
+    if (logoutBtn) {
+      logoutBtn.textContent = lang === "en" ? "Log out" : "Изход";
+    }
   }
 
-  if (logoutBtn) {
-    logoutBtn.textContent = lang === "en" ? "Log out" : "Изход";
-    logoutBtn.addEventListener("click", async () => {
-      localStorage.removeItem("eventhub_demo");
+  updateAuthLabels();
+
+  // Обновява етикета, когато потребителят смени BG / EN
+  langToggle?.addEventListener("click", () => {
+    setTimeout(updateAuthLabels, 0);
+  });
+
+  logoutBtn?.addEventListener("click", async () => {
+    localStorage.removeItem("eventhub_demo");
+    try {
       await supabase.auth.signOut();
-      window.location.href = "index.html";
-    });
-  }
+    } catch (err) {
+      console.warn("Sign out error:", err);
+    }
+    window.location.href = "index.html";
+  });
 })();
