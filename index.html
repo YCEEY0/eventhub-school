@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bg" data-theme="light">
+<html lang="bg" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="css/login.css" />
 </head>
 <body>
-  <!-- Горен панел в стила на сайта: тема и език -->
   <header class="top-bar">
     <div class="top-bar-inner">
       <div class="logo">
@@ -17,7 +16,7 @@
       </div>
 
       <div class="top-actions">
-        <button type="button" id="theme-toggle" class="pill-btn" aria-label="Смени тема">🌙</button>
+        <button type="button" id="theme-toggle" class="pill-btn" aria-label="Смени тема">☀️</button>
         <div class="lang-group" role="group" aria-label="Език">
           <button type="button" id="lang-bg" class="lang-btn active">BG</button>
           <button type="button" id="lang-en" class="lang-btn">EN</button>
@@ -78,9 +77,16 @@
           <span id="divider-text">или</span>
         </div>
 
-        <button type="button" id="btn-demo" class="btn btn-demo">
-          Разглеждай в демо режим (без вход)
-        </button>
+        <!-- Оранжев Swipe контрол за демо режим -->
+        <div id="demo-swipe-track" class="swipe-track" role="slider" aria-label="Плъзни за демо режим" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="demo-swipe-fill" class="swipe-fill"></div>
+          <span id="demo-swipe-label" class="swipe-label">
+            Плъзни за демо режим »
+          </span>
+          <div id="demo-swipe-thumb" class="swipe-thumb" aria-hidden="true">
+            <span class="swipe-icon">➜</span>
+          </div>
+        </div>
       </form>
     </section>
   </main>
