@@ -1,27 +1,47 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="bg" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EventHub — Вход</title>
+  <title>EVENT HUB — Вход</title>
   <link rel="stylesheet" href="css/login.css" />
 </head>
 <body>
-  <main class="login-page">
-    <section class="login-card" aria-labelledby="app-title">
-      <!-- Кръгла златна емблема отгоре -->
-      <div class="brand-coin" aria-hidden="true">
-        <span>EH</span>
+  <!-- Горен панел в стила на сайта: тема и език -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>EVENT HUB</span>
+        <span class="logo-sub">School</span>
       </div>
 
-      <h1 id="app-title" class="brand-title">EventHub</h1>
-      <p id="app-subtitle" class="brand-subtitle">
-        Влез, за да управляваш и да се записваш за училищни събития.
-      </p>
+      <div class="top-actions">
+        <button type="button" id="theme-toggle" class="pill-btn" aria-label="Смени тема">🌙</button>
+        <div class="lang-group" role="group" aria-label="Език">
+          <button type="button" id="lang-bg" class="lang-btn active">BG</button>
+          <button type="button" id="lang-en" class="lang-btn">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="login-page">
+    <section class="login-card" aria-labelledby="app-title">
+      <div class="card-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <span class="emblem-dot"></span>
+        </div>
+        <span class="eyebrow" id="eyebrow-text">Училищен портал</span>
+        <h1 id="app-title" class="brand-title">Добре дошли в EventHub</h1>
+        <p id="app-subtitle" class="brand-subtitle">
+          Влез, за да разглеждаш, създаваш и да се записваш за училищни събития.
+        </p>
+      </div>
 
       <form id="auth-form" class="auth-form" novalidate>
         <div class="input-group">
-          <label for="email-input" id="lbl-email">EMAIL</label>
+          <label for="email-input" id="lbl-email">Имейл</label>
           <input
             type="email"
             id="email-input"
@@ -32,12 +52,12 @@
         </div>
 
         <div class="input-group">
-          <label for="password-input" id="lbl-password">ПАРОЛА</label>
+          <label for="password-input" id="lbl-password">Парола</label>
           <input
             type="password"
             id="password-input"
             autocomplete="current-password"
-            placeholder="••••••"
+            placeholder="Минимум 6 символа"
             minlength="6"
             required
           />
@@ -45,7 +65,6 @@
 
         <div id="auth-feedback" class="feedback hidden" role="alert"></div>
 
-        <!-- Два бутона един до друг: Вход и Регистрация -->
         <div class="button-row">
           <button type="submit" id="btn-login" class="btn btn-primary">
             Вход
@@ -55,20 +74,18 @@
           </button>
         </div>
 
-        <!-- Бутон за демо режим -->
+        <div class="divider">
+          <span id="divider-text">или</span>
+        </div>
+
         <button type="button" id="btn-demo" class="btn btn-demo">
           Разглеждай в демо режим (без вход)
         </button>
       </form>
-
-      <!-- Превключвател BG / EN долу -->
-      <div class="lang-switcher" role="group" aria-label="Language switcher">
-        <button type="button" id="lang-bg" class="lang-pill active">BG</button>
-        <button type="button" id="lang-en" class="lang-pill">EN</button>
-      </div>
     </section>
   </main>
 
-  <script type="module" src="js/login.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/login.js"></script>
 </body>
 </html>
