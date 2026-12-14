@@ -24,6 +24,34 @@
       <nav class="nav-links">
         <a href="index.html" class="active" data-i18n="nav_events">Събития</a>
         <a href="pages/add-event.html" class="nav-cta" data-i18n="nav_add">+ Създай събитие</a>
+        <!-- В навигацията (<nav>) -->
+<div id="userStatusBar" style="display: none;">
+  <span id="userEmailDisplay"></span>
+  <button id="logoutBtn" type="button" data-i18n="logout">Изход</button>
+</div>
+<button id="openAuthBtn" type="button" data-i18n="login">Вход</button>
+
+<!-- Форма за вход и регистрация -->
+<section id="authSection" class="auth-card" style="display: none;">
+  <h2 id="authTitle" data-i18n="loginTitle">Вход в EventHub</h2>
+
+  <form id="authForm" novalidate>
+    <label for="authEmail" data-i18n="emailLabel">Имейл</label>
+    <input type="email" id="authEmail" required placeholder="student@school.bg" />
+
+    <label for="authPassword" data-i18n="passwordLabel">Парола</label>
+    <input type="password" id="authPassword" required placeholder="••••••" minlength="6" />
+
+    <p id="authMessage" class="auth-msg" aria-live="polite"></p>
+
+    <div class="auth-actions">
+      <button type="submit" id="authSubmitBtn" data-i18n="loginBtn">Влез</button>
+      <button type="button" id="toggleAuthModeBtn" data-i18n="noAccount">
+        Нямаш акаунт? Регистрация
+      </button>
+    </div>
+  </form>
+</section>
       </nav>
 
       <div class="nav-actions">
