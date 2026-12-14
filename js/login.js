@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : null;
 
   let currentLang = localStorage.getItem("lang") || "bg";
-  let currentTheme = localStorage.getItem("theme") || "light";
+  let currentTheme = localStorage.getItem("theme") || "dark";
 
   const translations = {
     bg: {
@@ -21,7 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
       loginBtn: "Вход",
       registerBtn: "Регистрация",
       divider: "или",
-      demoBtn: "Разглеждай в демо режим (без вход)",
+      swipeDemo: "Плъзни за демо режим »",
+      swipeDone: "Отваряне на демо режим...",
       errNoClient: "Няма връзка със сървъра за вход. Провери интернет връзката.",
       errEmpty: "Моля, попълни имейл и парола.",
       errEmail: "Моля, въведи валиден имейл адрес.",
@@ -43,7 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
       loginBtn: "Log in",
       registerBtn: "Sign up",
       divider: "or",
-      demoBtn: "Browse in demo mode (no login)",
+      swipeDemo: "Swipe for demo mode »",
+      swipeDone: "Entering demo mode...",
       errNoClient: "Cannot connect to auth server. Check your internet connection.",
       errEmpty: "Please enter both email and password.",
       errEmail: "Please enter a valid email address.",
@@ -69,12 +71,17 @@ document.addEventListener("DOMContentLoaded", () => {
     form: document.getElementById("auth-form"),
     btnLogin: document.getElementById("btn-login"),
     btnRegister: document.getElementById("btn-register"),
-    btnDemo: document.getElementById("btn-demo"),
     divider: document.getElementById("divider-text"),
     themeBtn: document.getElementById("theme-toggle"),
     langBg: document.getElementById("lang-bg"),
-    langEn: document.getElementById("lang-en")
+    langEn: document.getElementById("lang-en"),
+    swipeTrack: document.getElementById("demo-swipe-track"),
+    swipeFill: document.getElementById("demo-swipe-fill"),
+    swipeLabel: document.getElementById("demo-swipe-label"),
+    swipeThumb: document.getElementById("demo-swipe-thumb")
   };
+
+  let swipeCompleted = false;
 
   function t(key) {
     return translations[currentLang]?.[key] || translations.bg[key];
@@ -111,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     el.btnLogin.textContent = t("loginBtn");
     el.btnRegister.textContent = t("registerBtn");
     el.divider.textContent = t("divider");
-    el.btnDemo.textContent = t("demoBtn");
+    el.swipeLabel.textContent = swipeCompleted ? t("swipeDone") : t("swipeDemo");
 
     el.langBg.classList.toggle("active", lang === "bg");
     el.langEn.classList.toggle("active", lang === "en");
@@ -120,7 +127,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function setLoading(isLoading) {
     el.btnLogin.disabled = isLoading;
     el.btnRegister.disabled = isLoading;
-    el.btnDemo.disabled = isLoading;
   }
 
   function validateInputs() {
@@ -169,7 +175,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // Ако в Supabase все още е включен Confirm email при регистрация
       if (action === "register" && !response.data?.session) {
         showFeedback(t("okConfirmEmail"), "success");
         return;
@@ -188,7 +193,104 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Закачаме всички бутони веднага
+  // ===== SWIPE ЗА ДЕМО РЕЖИМ (НЕ РАБОТИ С ОБИКНОВЕН КЛИК) =====
+  function setupSwipeDemo() {
+    const track = el.swipeTrack;
+    const fill = el.swipeFill;
+    const thumb = el.swipeThumb;
+    const icon = thumb.querySelector(".swipe-icon");
+
+    const PADDING = 4;
+    let isDragging = false;
+    let startX = 0;
+    let currentX = 0;
+    let maxTravel = 0;
+
+    function getMaxTravel() {
+      return Math.max(0, track.clientWidth - thumb.offsetWidth - PADDING * 2);
+    }
+
+    function updatePosition(x) {
+      const clamped = Math.max(0, Math.min(x, maxTravel));
+      currentX = clamped;
+      const progress = maxTravel > 0 ? clamped / maxTravel : 0;
+
+      thumb.style.transform = `translateX(${clamped}px)`;
+      fill.style.width = `${clamped + thumb.offsetWidth + PADDING * 2}px`;
+      el.swipeLabel.style.opacity = String(Math.max(0.15, 1 - progress * 0.9));
+      track.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+    }
+
+    function resetSlider(wasJustClick) {
+      track.classList.add("snapping");
+      updatePosition(0);
+      el.swipeLabel.style.opacity = "1";
+
+      // Ако потребителят само кликне, леко потрепва надясно като подсказка да плъзне
+      if (wasJustClick) {
+        track.classList.remove("nudge");
+        void track.offsetWidth;
+        track.classList.add("nudge");
+      }
+    }
+
+    function completeSwipe() {
+      swipeCompleted = true;
+      track.classList.add("snapping", "completed");
+      updatePosition(maxTravel);
+      fill.style.width = "100%";
+      el.swipeLabel.style.opacity = "1";
+      el.swipeLabel.textContent = t("swipeDone");
+      icon.textContent = "✓";
+
+      localStorage.setItem("eventhub_demo", "true");
+      setTimeout(() => {
+        window.location.href = "events.html";
+      }, 480);
+    }
+
+    thumb.addEventListener("pointerdown", (e) => {
+      if (swipeCompleted) return;
+      isDragging = true;
+      maxTravel = getMaxTravel();
+      startX = e.clientX - currentX;
+      track.classList.remove("snapping", "nudge");
+      thumb.setPointerCapture(e.pointerId);
+    });
+
+    thumb.addEventListener("pointermove", (e) => {
+      if (!isDragging || swipeCompleted) return;
+      updatePosition(e.clientX - startX);
+    });
+
+    function endDrag(e) {
+      if (!isDragging || swipeCompleted) return;
+      isDragging = false;
+      if (thumb.hasPointerCapture(e.pointerId)) {
+        thumb.releasePointerCapture(e.pointerId);
+      }
+
+      const progress = maxTravel > 0 ? currentX / maxTravel : 0;
+      if (progress >= 0.8) {
+        completeSwipe();
+      } else {
+        resetSlider(currentX < 10);
+      }
+    }
+
+    thumb.addEventListener("pointerup", endDrag);
+    thumb.addEventListener("pointercancel", endDrag);
+
+    // Клик върху лентата (извън плъзгача) също само подсказва да се плъзне
+    track.addEventListener("click", (e) => {
+      if (swipeCompleted || e.target === thumb || thumb.contains(e.target)) return;
+      track.classList.remove("nudge");
+      void track.offsetWidth;
+      track.classList.add("nudge");
+    });
+  }
+
+  // Събития на останалите бутони
   el.themeBtn.addEventListener("click", () => {
     applyTheme(currentTheme === "dark" ? "light" : "dark");
   });
@@ -205,12 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
     handleAuth("register");
   });
 
-  el.btnDemo.addEventListener("click", () => {
-    localStorage.setItem("eventhub_demo", "true");
-    window.location.href = "events.html";
-  });
-
-  // Прилагане на запазена тема и език
+  setupSwipeDemo();
   applyTheme(currentTheme);
   applyLanguage(currentLang);
 
