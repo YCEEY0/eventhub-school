@@ -44,8 +44,8 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 18% 20%, rgba(249, 115, 22, 0.12), transparent 42%),
-    radial-gradient(circle at 82% 85%, rgba(234, 88, 12, 0.09), transparent 45%);
+    radial-gradient(circle at 18% 20%, rgba(249, 115, 22, 0.14), transparent 42%),
+    radial-gradient(circle at 82% 85%, rgba(234, 88, 12, 0.1), transparent 45%);
   color: var(--text);
   min-height: 100vh;
   display: flex;
@@ -53,7 +53,6 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Горна лента */
 .top-bar {
   width: 100%;
   border-bottom: 1px solid var(--border);
@@ -136,7 +135,6 @@ body {
   color: #ffffff;
 }
 
-/* Основна карта */
 .login-page {
   flex: 1;
   display: flex;
@@ -205,7 +203,6 @@ body {
   line-height: 1.45;
 }
 
-/* Форма */
 .auth-form {
   display: flex;
   flex-direction: column;
@@ -242,7 +239,6 @@ body {
   box-shadow: 0 0 0 3px var(--orange-glow);
 }
 
-/* Съобщения */
 .feedback {
   padding: 0.72rem 0.9rem;
   border-radius: var(--radius-md);
@@ -265,7 +261,6 @@ body {
   color: var(--success-text);
 }
 
-/* Бутони Вход и Регистрация */
 .button-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -332,7 +327,7 @@ body {
   background: var(--border);
 }
 
-/* ===== ОРАНЖЕВ SWIPE БУТОН С АНИМАЦИЯ ===== */
+/* Оранжев Swipe контрол с анимация */
 .swipe-track {
   position: relative;
   width: 100%;
@@ -415,18 +410,15 @@ body {
   animation: arrowNudge 1.4s ease-in-out infinite;
 }
 
-/* Плавно връщане, ако не е плъзнат докрай */
 .swipe-track.snapping .swipe-thumb,
 .swipe-track.snapping .swipe-fill {
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Подсказка при опит за обикновен клик */
 .swipe-track.nudge {
   animation: nudgeHint 0.42s ease;
 }
 
-/* Завършен swipe */
 .swipe-track.completed {
   border-color: #fb923c;
   box-shadow: 0 0 24px rgba(249, 115, 22, 0.65);
@@ -466,51 +458,4 @@ body {
   .button-row {
     grid-template-columns: 1fr;
   }
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-
-.logout-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 30px;
-  padding: 0 0.78rem;
-  border-radius: 999px;
-  border: 1px solid rgba(249, 115, 22, 0.55);
-  background: rgba(249, 115, 22, 0.14);
-  color: #fb923c;
-  font-size: 0.76rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
-}
-
-.logout-pill-btn:hover {
-  background: linear-gradient(135deg, #f97316, #ea580c);
-  border-color: #f97316;
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
-.user-badge {
-  font-size: 0.78rem;
-  color: var(--muted, #9ca3af);
-  margin-left: 0.25rem;
-  white-space: nowrap;
-}
-
-[data-theme="light"] .logout-pill-btn {
-  color: #ea580c;
-  background: rgba(249, 115, 22, 0.1);
-}
-
-[data-theme="light"] .logout-pill-btn:hover {
-  color: #ffffff;
 }
