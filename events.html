@@ -29,29 +29,6 @@
   <span id="userEmailDisplay"></span>
   <button id="logoutBtn" type="button" data-i18n="logout">Изход</button>
 </div>
-<button id="openAuthBtn" type="button" data-i18n="login">Вход</button>
-
-<!-- Форма за вход и регистрация -->
-<section id="authSection" class="auth-card" style="display: none;">
-  <h2 id="authTitle" data-i18n="loginTitle">Вход в EventHub</h2>
-
-  <form id="authForm" novalidate>
-    <label for="authEmail" data-i18n="emailLabel">Имейл</label>
-    <input type="email" id="authEmail" required placeholder="student@school.bg" />
-
-    <label for="authPassword" data-i18n="passwordLabel">Парола</label>
-    <input type="password" id="authPassword" required placeholder="••••••" minlength="6" />
-
-    <p id="authMessage" class="auth-msg" aria-live="polite"></p>
-
-    <div class="auth-actions">
-      <button type="submit" id="authSubmitBtn" data-i18n="loginBtn">Влез</button>
-      <button type="button" id="toggleAuthModeBtn" data-i18n="noAccount">
-        Нямаш акаунт? Регистрация
-      </button>
-    </div>
-  </form>
-</section>
       </nav>
 
       <div class="nav-actions">
@@ -164,6 +141,5 @@
 <script src="js/auth.js"></script>
 <script type="module" src="js/auth-guard.js"></script>
 <script type="module" src="js/app.js"></script>
-<script src="js/fx.js" defer></script>
 </body>
 </html>
