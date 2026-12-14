@@ -502,7 +502,7 @@ async function initAddEventPage() {
     }
 
     showToast(translations[currentLang].msg_created, "success");
-    setTimeout(() => (window.location.href = "../events.html"), 700);
+    setTimeout(() => (window.location.href = "../index.html"), 700);
   });
 }
 
