@@ -842,3 +842,57 @@ body {
 [data-theme="light"] .logout-pill-btn:hover {
   color: #ffffff;
 }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 94, 58, 0.55);
+  background: rgba(255, 94, 58, 0.14);
+  color: #ff7a59;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+#logout-btn:hover {
+  background: linear-gradient(135deg, #ff6b3d, #ea580c);
+  border-color: #ff6b3d;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+#logout-btn:active {
+  transform: scale(0.96);
+}
+
+[data-theme="light"] #logout-btn {
+  color: #ea580c;
+  background: rgba(249, 115, 22, 0.1);
+}
+
+[data-theme="light"] #logout-btn:hover {
+  color: #ffffff;
+}
+
+#user-badge {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted, #9ca3af);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  white-space: nowrap;
+}
