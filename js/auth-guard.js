@@ -15,6 +15,26 @@ import { supabase } from "./supabase-client.js";
     window.location.href = "index.html";
     return;
   }
+  let userRole = "demo";
+  if (session?.user) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", session.user.id)
+      .single();
+    userRole = profile?.role || "student";
+  }
+
+  const adminLink = document.getElementById("admin-nav-link");
+  const createBtn = document.querySelector('a[href="pages/add-event.html"]');
+
+  if (adminLink) {
+    adminLink.style.display = userRole === "admin" ? "inline-flex" : "none";
+  }
+  if (createBtn) {
+    createBtn.style.display =
+      userRole === "admin" || userRole === "organizer" ? "inline-flex" : "none";
+  }
 
   const badge = document.getElementById("user-badge");
   const logoutBtn = document.getElementById("logout-btn");
