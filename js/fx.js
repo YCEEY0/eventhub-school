@@ -15,14 +15,35 @@
     );
   }
 
-  /* 1. Оптичен отблясък, който следва курсора върху стъклените карти */
-  document.addEventListener("pointermove", (e) => {
-    const el = e.target.closest?.(".card,.metric-item,.form-card,.dash-donut");
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", e.clientX - r.left + "px");
-    el.style.setProperty("--my", e.clientY - r.top + "px");
-  });
+ /* 1. Оптичен отблясък, който следва курсора (throttled, без трептене) */
+  let rafId = null;
+  let lastEl = null;
+  let lastX = 0;
+  let lastY = 0;
+
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      const el = e.target?.closest?.(".card,.metric-item,.form-card,.dash-donut");
+      if (!el) return;
+      lastEl = el;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (rafId !== null) return;
+
+      rafId = requestAnimationFrame(() => {
+        const target = lastEl;
+        const x = lastX;
+        const y = lastY;
+        rafId = null;
+        if (!target || !target.isConnected) return;
+        const r = target.getBoundingClientRect();
+        target.style.setProperty("--mx", `${Math.round(x - r.left)}px`);
+        target.style.setProperty("--my", `${Math.round(y - r.top)}px`);
+      });
+    },
+    { passive: true }
+  );
 
   /* 2. Фин ripple ефект при клик */
   document.addEventListener("pointerdown", (e) => {
