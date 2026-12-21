@@ -63,13 +63,14 @@ if (createBtn) {
     setTimeout(updateAuthLabels, 0);
   });
 
-  logoutBtn?.addEventListener("click", async () => {
-    localStorage.removeItem("eventhub_demo");
-    try {
-      await supabase.auth.signOut();
-    } catch (err) {
-      console.warn("Sign out error:", err);
-    }
-    window.location.href = "index.html";
-  });
+logoutBtn?.addEventListener("click", async () => {
+  localStorage.removeItem("eventhub_demo");
+  sessionStorage.removeItem("eventhub_demo_events");
+  try {
+    await supabase.auth.signOut();
+  } catch (err) {
+    console.warn("Sign out error:", err);
+  }
+  window.location.href = "index.html";
+});
 })();
