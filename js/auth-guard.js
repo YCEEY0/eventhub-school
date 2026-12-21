@@ -31,10 +31,12 @@ import { supabase } from "./supabase-client.js";
   if (adminLink) {
     adminLink.style.display = userRole === "admin" ? "inline-flex" : "none";
   }
-  if (createBtn) {
-    createBtn.style.display =
-      userRole === "admin" || userRole === "organizer" ? "inline-flex" : "none";
-  }
+if (createBtn) {
+  createBtn.style.display =
+    userRole === "admin" || userRole === "organizer" || userRole === "demo"
+      ? "inline-flex"
+      : "none";
+}
 
   const badge = document.getElementById("user-badge");
   const logoutBtn = document.getElementById("logout-btn");
