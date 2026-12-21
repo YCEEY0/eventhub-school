@@ -113,6 +113,7 @@ let VENUES = [
   { id: "309", name: "Стая 309", room_number: "309" },
   { id: "310", name: "Стая 310", room_number: "310" }
 ];
+
 let cachedEvents = [];
 const DEMO_EVENTS_KEY = "eventhub_demo_events";
 
@@ -138,6 +139,7 @@ function getDemoEvents() {
 function saveDemoEvents(list) {
   sessionStorage.setItem(DEMO_EVENTS_KEY, JSON.stringify(list));
 }
+
 let currentLang = localStorage.getItem("lang") || "bg";
 let currentTheme = localStorage.getItem("theme") || "light";
 let activeCategory = "all";
@@ -233,29 +235,40 @@ function updateStats(events) {
 
 /* --- Зареждане от Supabase --- */
 async function fetchVenues() {
-  const { data, error } = await supabase.from("venues").select("*").order("id");
-  if (!error && data && data.length > 0) {
-    VENUES = data;
+  try {
+    const { data, error } = await supabase.from("venues").select("*").order("id");
+    if (!error && data && data.length > 0) {
+      VENUES = data;
+    }
+  } catch (err) {
+    console.warn("Venues fetch failed, using fallback:", err);
   }
 }
 
 async function fetchEvents() {
-  const { data, error } = await supabase
-    .from("events")
-    .select("*, registrations(id, student_name, student_class, status)")
-    .order("event_date", { ascending: true });
+  const demo = await isDemoMode();
+  const demoEvents = demo ? getDemoEvents() : [];
+  let dbEvents = [];
 
-  if (error) {
-    console.error("Supabase error:", error);
-    showToast(translations[currentLang].msg_error, "error");
-    return;
+  try {
+    const { data, error } = await supabase
+      .from("events")
+      .select("*, registrations(id, student_name, student_class, status)")
+      .order("event_date", { ascending: true });
+
+    if (error) {
+      console.error("Supabase error:", error);
+      if (!demo) showToast(translations[currentLang].msg_error, "error");
+    } else {
+      dbEvents = data || [];
+    }
+  } catch (err) {
+    console.error("Supabase fetch failed:", err);
+    if (!demo) showToast(translations[currentLang].msg_error, "error");
   }
-  const dbEvents = data || [];
-const demo = await isDemoMode();
-const demoEvents = demo ? getDemoEvents() : [];
 
-cachedEvents = [...dbEvents, ...demoEvents];
-renderEvents();
+  cachedEvents = [...dbEvents, ...demoEvents];
+  renderEvents();
 }
 
 /* --- Визуализация на събитията --- */
@@ -307,6 +320,9 @@ function renderEvents() {
         hour: "2-digit",
         minute: "2-digit"
       });
+      const demoTag = ev.isDemo
+        ? ` <span class="badge" style="background:rgba(249,115,22,0.18);color:#fb923c;margin-left:6px;font-size:0.7rem;">${currentLang === "en" ? "Demo" : "Демо"}</span>`
+        : "";
 
       return `
         <article class="card">
@@ -321,7 +337,7 @@ function renderEvents() {
 
           <div class="card-body">
             <div class="card-time">${dateStr}</div>
-            <h3>${ev.title}</h3>
+            <h3>${ev.title}${demoTag}</h3>
             <p class="card-desc">${ev.description || ""}</p>
 
             <div class="card-footer">
@@ -401,7 +417,7 @@ document.getElementById("reg-form")?.addEventListener("submit", async (e) => {
   // Нормализиране на класа (напр. "10 а" -> "10А")
   const student_class = rawClass.replace(/\s+/g, "").toUpperCase();
 
-  // >>> ПОСТАВИ КОДА ЗА ДЕМО СЪБИТИЕТО ТУК: <<<
+  // Временни демо събития (само в sessionStorage, без Supabase)
   if (String(selectedEventForReg.id).startsWith("demo-")) {
     const demoEvents = getDemoEvents();
     const target = demoEvents.find(
@@ -432,7 +448,7 @@ document.getElementById("reg-form")?.addEventListener("submit", async (e) => {
       id: "demo-reg-" + Date.now(),
       student_name,
       student_class,
-      status,
+      status
     });
     saveDemoEvents(demoEvents);
 
@@ -489,9 +505,13 @@ document.getElementById("reg-form")?.addEventListener("submit", async (e) => {
   closeRegModal();
   e.target.reset();
 
-  showToast(status === "confirmed" ? t.msg_confirmed : t.msg_waitlist, status === "confirmed" ? "success" : "warning");
+  showToast(
+    status === "confirmed" ? t.msg_confirmed : t.msg_waitlist,
+    status === "confirmed" ? "success" : "warning"
+  );
   await fetchEvents();
 });
+
 /* --- Филтри и търсене --- */
 document.getElementById("search-input")?.addEventListener("input", renderEvents);
 document.getElementById("sort-select")?.addEventListener("change", renderEvents);
@@ -504,7 +524,7 @@ document.querySelectorAll("#category-pills .pill").forEach((pill) => {
   });
 });
 
-/* --- Страница за добавяне на събитие (Supabase INSERT) --- */
+/* --- Страница за добавяне на събитие (Supabase INSERT / Demo) --- */
 async function initAddEventPage() {
   const venueSelect = document.getElementById("venue_id");
   const form = document.getElementById("add-event-form");
@@ -557,54 +577,42 @@ async function initAddEventPage() {
   form.addEventListener("input", updatePreview);
   updatePreview();
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-  const newEventData = {
-    title: document.getElementById("title").value.trim(),
-    description: document.getElementById("description").value.trim(),
-    event_date: new Date(document.getElementById("event_date").value).toISOString(),
-    category: document.getElementById("category").value,
-    venue_id: venueSelect.value,
-    max_capacity: parseInt(document.getElementById("max_capacity").value, 10) || 20,
-  };
+    const newEventData = {
+      title: document.getElementById("title").value.trim(),
+      description: document.getElementById("description").value.trim(),
+      event_date: new Date(document.getElementById("event_date").value).toISOString(),
+      category: document.getElementById("category").value,
+      venue_id: venueSelect.value,
+      max_capacity: parseInt(document.getElementById("max_capacity").value, 10) || 20
+    };
 
-  if (await isDemoMode()) {
-    const demoEvents = getDemoEvents();
-    demoEvents.push({
-      ...newEventData,
-      id: "demo-" + Date.now(),
-      isDemo: true,
-      registrations: [],
-    });
-    saveDemoEvents(demoEvents);
+    if (await isDemoMode()) {
+      const demoEvents = getDemoEvents();
+      demoEvents.push({
+        ...newEventData,
+        id: "demo-" + Date.now(),
+        isDemo: true,
+        registrations: []
+      });
+      saveDemoEvents(demoEvents);
 
-    showToast(
-      currentLang === "en"
-        ? "Demo event created (temporary — not saved anywhere)."
-        : "Демо събитието е създадено (временно — не се запазва никъде).",
-      "success"
-    );
-    setTimeout(() => {
-      window.location.href = "../events.html";
-    }, 700);
-    return;
-  }
+      showToast(
+        currentLang === "en"
+          ? "Demo event created (temporary — not saved anywhere)."
+          : "Демо събитието е създадено (временно — не се запазва никъде).",
+        "success"
+      );
+      setTimeout(() => {
+        window.location.href = "../events.html";
+      }, 700);
+      return;
+    }
 
-  // Нормално запазване в Supabase за organizer / admin
-  const { error } = await supabase.from("events").insert(newEventData);
-
-  if (error) {
-    console.error(error);
-    showToast(translations[currentLang].msg_error, "error");
-    return;
-  }
-
-  showToast(translations[currentLang].msg_created, "success");
-  setTimeout(() => {
-    window.location.href = "../events.html";
-  }, 700);
-});
+    // Нормално запазване в Supabase за organizer / admin
+    const { error } = await supabase.from("events").insert(newEventData);
 
     if (error) {
       console.error(error);
@@ -613,7 +621,9 @@ form.addEventListener("submit", async (e) => {
     }
 
     showToast(translations[currentLang].msg_created, "success");
-    setTimeout(() => (window.location.href = "../index.html"), 700);
+    setTimeout(() => {
+      window.location.href = "../events.html";
+    }, 700);
   });
 }
 
