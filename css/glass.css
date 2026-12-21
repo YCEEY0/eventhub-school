@@ -753,3 +753,45 @@ button,
     align-items: flex-start;
   }
 }
+
+/* === FIX: спира премигването на .metric-item и картите при движение на мишката === */
+.metric-item,
+[data-theme] .metric-item,
+.card,
+[data-theme] .card,
+.form-card,
+[data-theme] .form-card,
+.dash-donut,
+[data-theme] .dash-donut {
+  -webkit-backdrop-filter: blur(14px) saturate(1.65) !important;
+  backdrop-filter: blur(14px) saturate(1.65) !important;
+}
+
+.metric-item {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout paint style;
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.metric-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.metric-item::after,
+.card::after,
+.form-card::after,
+.dash-donut::after {
+  z-index: 0;
+  transform: translate3d(0, 0, 0);
+  will-change: opacity;
+}
