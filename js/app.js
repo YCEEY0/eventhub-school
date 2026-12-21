@@ -277,7 +277,9 @@ function renderEvents() {
   if (!grid) return;
 
   updateStats(cachedEvents);
-
+window.__eventhubEvents = cachedEvents;
+  window.dispatchEvent(new CustomEvent("eventhub:update", { detail: cachedEvents }));
+  
   const t = translations[currentLang];
   const search = (document.getElementById("search-input")?.value || "").toLowerCase();
   const sortBy = document.getElementById("sort-select")?.value || "date";
