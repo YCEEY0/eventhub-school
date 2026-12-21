@@ -242,7 +242,8 @@ document.addEventListener("DOMContentLoaded", () => {
       el.swipeLabel.style.opacity = "1";
       el.swipeLabel.textContent = t("swipeDone");
       icon.textContent = "✓";
-
+sessionStorage.removeItem("eventhub_demo_events");
+localStorage.setItem("eventhub_demo", "true");
       localStorage.setItem("eventhub_demo", "true");
       setTimeout(() => {
         window.location.href = "events.html";
