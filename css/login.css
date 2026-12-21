@@ -1,37 +1,36 @@
+/* EventHub — Liquid Glass Login (Apple Contrast Orange) */
 :root {
-  --bg: #f8f8f7;
-  --surface: #ffffff;
-  --surface-subtle: #f3f2ef;
-  --text: #131517;
-  --muted: #686b70;
-  --border: rgba(19, 21, 23, 0.1);
-  --border-strong: rgba(249, 115, 22, 0.4);
-  --orange: #f97316;
-  --orange-dark: #ea580c;
-  --orange-light: #fb923c;
-  --orange-glow: rgba(249, 115, 22, 0.25);
-  --radius-lg: 20px;
-  --radius-md: 12px;
-  --shadow-card: 0 12px 34px rgba(19, 21, 23, 0.08);
-  --error-bg: rgba(239, 68, 68, 0.12);
-  --error-text: #dc2626;
-  --success-bg: rgba(34, 197, 94, 0.12);
-  --success-text: #16a34a;
+  --text: #14151a;
+  --muted: #585c6b;
+  --primary: #ff5500;
+  --primary-2: #ff7a33;
+  --border: rgba(255, 255, 255, 0.55);
+  --surface: rgba(255, 255, 255, 0.22);
+  --c1: rgba(255, 255, 255, 0.52);
+  --c2: rgba(255, 255, 255, 0.24);
+  --rim: rgba(255, 255, 255, 0.95);
+  --rim2: rgba(255, 255, 255, 0.55);
+  --glow: rgba(255, 255, 255, 0.28);
+  --spot: rgba(255, 255, 255, 0.45);
+  --input-bg: rgba(255, 255, 255, 0.35);
+  --shadow-card: 0 20px 50px rgba(15, 23, 42, 0.14);
 }
 
 [data-theme="dark"] {
-  --bg: #0f1115;
-  --surface: #171a21;
-  --surface-subtle: #20242e;
-  --text: #f3f4f6;
-  --muted: #9ca3af;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(249, 115, 22, 0.5);
-  --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.55);
-  --error-bg: rgba(239, 68, 68, 0.16);
-  --error-text: #fca5a5;
-  --success-bg: rgba(34, 197, 94, 0.16);
-  --success-text: #86efac;
+  --text: #f5f5f7;
+  --muted: #a1a1aa;
+  --primary: #ff5500;
+  --primary-2: #ff7a33;
+  --border: rgba(255, 255, 255, 0.15);
+  --surface: rgba(255, 255, 255, 0.045);
+  --c1: rgba(255, 255, 255, 0.12);
+  --c2: rgba(255, 255, 255, 0.06);
+  --rim: rgba(255, 255, 255, 0.45);
+  --rim2: rgba(255, 255, 255, 0.16);
+  --glow: rgba(255, 255, 255, 0.05);
+  --spot: rgba(255, 120, 60, 0.18);
+  --input-bg: rgba(15, 16, 22, 0.42);
+  --shadow-card: 0 24px 64px rgba(0, 0, 0, 0.58);
 }
 
 * {
@@ -41,172 +40,317 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(circle at 18% 20%, rgba(249, 115, 22, 0.14), transparent 42%),
-    radial-gradient(circle at 82% 85%, rgba(234, 88, 12, 0.1), transparent 45%);
-  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
   min-height: 100vh;
+  color: var(--text);
   display: flex;
   flex-direction: column;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(55% 45% at 15% 15%, rgba(255, 130, 65, 0.34), transparent 70%),
+    radial-gradient(50% 45% at 88% 20%, rgba(56, 189, 248, 0.28), transparent 70%),
+    radial-gradient(55% 50% at 80% 90%, rgba(251, 191, 36, 0.25), transparent 70%),
+    linear-gradient(155deg, #f7f8fc 0%, #eef2f8 55%, #f8f4f0 100%);
+  background-attachment: fixed;
 }
 
+[data-theme="dark"] body {
+  background:
+    radial-gradient(52% 45% at 18% 12%, rgba(255, 85, 0, 0.28), transparent 68%),
+    radial-gradient(48% 45% at 86% 22%, rgba(6, 182, 212, 0.2), transparent 68%),
+    radial-gradient(55% 48% at 75% 92%, rgba(245, 158, 11, 0.18), transparent 70%),
+    #090a0f;
+  background-attachment: fixed;
+}
+
+/* Пречупен светлинен лъч и оребрено стъкло на фона */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+  opacity: 0.55;
+}
+
+[data-theme="dark"] body::before {
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+  opacity: 0.8;
+}
+
+body::after {
+  inset: auto;
+  width: 520px;
+  height: 520px;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: conic-gradient(from 40deg, #ff5500, #f59e0b, #06b6d4, #ff5500);
+  filter: blur(115px);
+  opacity: 0.22;
+  animation: lgDrift 18s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] body::after {
+  opacity: 0.26;
+}
+
+@keyframes lgDrift {
+  0% { transform: translate(-58%, -8%) rotate(0deg) scale(1); }
+  100% { transform: translate(-42%, 12%) rotate(70deg) scale(1.14); }
+}
+
+/* ---------- Споделена Liquid Glass повърхност ---------- */
+.top-bar,
+.login-card,
+.pill-btn,
+.lang-group,
+.swipe-track {
+  background: linear-gradient(135deg, var(--c1) 0%, var(--surface) 40%, var(--surface) 64%, var(--c2) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.8);
+  backdrop-filter: blur(18px) saturate(1.8);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px var(--rim),
+    inset -1.5px -1.5px 1px -0.5px var(--rim2),
+    inset 0 0 24px var(--glow),
+    var(--shadow-card);
+}
+
+@supports (backdrop-filter: url(#lg)) {
+  .login-card {
+    backdrop-filter: url(#lg) blur(10px) saturate(1.8);
+  }
+}
+
+/* ---------- Горна навигация ---------- */
 .top-bar {
-  width: 100%;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0;
 }
 
 .top-bar-inner {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0.85rem 1.25rem;
+  padding: 0.85rem 1.4rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
-  font-size: 1.05rem;
+  gap: 0.55rem;
+  font-weight: 800;
   letter-spacing: -0.02em;
+  font-size: 1.05rem;
 }
 
 .logo-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #fb923c, #ea580c);
-  box-shadow: 0 0 10px var(--orange-glow);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  box-shadow: 0 0 14px rgba(255, 85, 0, 0.75);
 }
 
 .logo-sub {
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--muted);
-  font-size: 0.92rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .pill-btn {
-  height: 34px;
-  min-width: 38px;
-  padding: 0 0.7rem;
+  width: 38px;
+  height: 38px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 1rem;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+}
+
+.pill-btn:hover {
+  transform: scale(1.06);
+  border-color: rgba(255, 85, 0, 0.5);
 }
 
 .lang-group {
   display: inline-flex;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 999px;
   padding: 3px;
+  border-radius: 999px;
+  gap: 2px;
 }
 
 .lang-btn {
-  border: none;
+  border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 0.3rem 0.65rem;
+  padding: 0.35rem 0.7rem;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.2s ease;
 }
 
 .lang-btn.active {
-  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(255, 85, 0, 0.4);
 }
 
+/* ---------- Основна стъклена карта ---------- */
 .login-page {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.25rem;
+  padding: 5.8rem 1.25rem 2.2rem;
+  position: relative;
+  z-index: 1;
 }
 
 .login-card {
   width: 100%;
   max-width: 430px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--orange);
-  border-radius: var(--radius-lg);
-  padding: 2.25rem 2rem;
-  box-shadow: var(--shadow-card);
+  border-radius: 28px;
+  padding: 2.35rem 2.1rem 2rem;
+  position: relative;
+  overflow: hidden;
+  animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Оптичен отблясък, който следва мишката върху картата */
+.login-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    var(--spot),
+    transparent 68%
+  );
+}
+
+.login-card:hover::after {
+  opacity: 1;
 }
 
 .card-brand {
   text-align: center;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.7rem;
+  position: relative;
+  z-index: 1;
 }
 
 .brand-emblem {
-  width: 54px;
-  height: 54px;
+  width: 58px;
+  height: 58px;
   margin: 0 auto 1rem;
-  border-radius: 16px;
-  background: rgba(249, 115, 22, 0.12);
-  border: 1px solid rgba(249, 115, 22, 0.3);
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 85, 0, 0.22), rgba(255, 122, 51, 0.08));
+  border: 1px solid rgba(255, 100, 30, 0.42);
+  box-shadow:
+    inset 1px 1px 1px rgba(255, 255, 255, 0.45),
+    0 10px 26px rgba(255, 85, 0, 0.25);
 }
 
 .emblem-dot {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #fb923c, #ea580c);
-  box-shadow: 0 0 16px rgba(249, 115, 22, 0.55);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  box-shadow: 0 0 18px rgba(255, 85, 0, 0.85);
 }
 
 .eyebrow {
   display: inline-block;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--orange);
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.35rem;
+  color: var(--primary-2);
+  margin-bottom: 0.45rem;
 }
 
 .brand-title {
-  font-size: 1.65rem;
-  font-weight: 700;
+  font-size: 1.75rem;
+  font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.2;
   margin-bottom: 0.45rem;
 }
 
 .brand-subtitle {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  line-height: 1.48;
   color: var(--muted);
-  line-height: 1.45;
+  max-width: 320px;
+  margin: 0 auto;
 }
 
+/* ---------- Форма и стъклени полета ---------- */
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.05rem;
+  position: relative;
+  z-index: 1;
 }
 
 .input-group {
@@ -216,35 +360,46 @@ body {
 }
 
 .input-group label {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .input-group input {
   width: 100%;
-  height: 44px;
-  padding: 0 0.9rem;
-  border-radius: var(--radius-md);
+  height: 46px;
+  padding: 0 0.95rem;
+  border-radius: 14px;
   border: 1px solid var(--border);
-  background: var(--surface-subtle);
+  background: var(--input-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   color: var(--text);
   font-size: 0.94rem;
   outline: none;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: inset 1px 1px 1px -0.5px var(--rim2);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.input-group input::placeholder {
+  color: var(--muted);
+  opacity: 0.65;
 }
 
 .input-group input:focus {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px var(--orange-glow);
+  border-color: rgba(255, 85, 0, 0.75);
+  box-shadow: 0 0 0 4px rgba(255, 85, 0, 0.18), inset 1px 1px 1px -0.5px var(--rim);
 }
 
 .feedback {
   padding: 0.72rem 0.9rem;
-  border-radius: var(--radius-md);
-  font-size: 0.86rem;
-  font-weight: 500;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
   text-align: center;
+  backdrop-filter: blur(10px);
 }
 
 .feedback.hidden {
@@ -252,70 +407,95 @@ body {
 }
 
 .feedback.error {
-  background: var(--error-bg);
-  color: var(--error-text);
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.42);
+  color: #fca5a5;
+}
+
+[data-theme="light"] .feedback.error {
+  color: #b91c1c;
 }
 
 .feedback.success {
-  background: var(--success-bg);
-  color: var(--success-text);
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.42);
+  color: #86efac;
 }
 
+[data-theme="light"] .feedback.success {
+  color: #15803d;
+}
+
+/* ---------- Бутони Вход / Регистрация ---------- */
 .button-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.65rem;
-  margin-top: 0.25rem;
+  margin-top: 0.2rem;
 }
 
 .btn {
-  height: 44px;
-  padding: 0 1rem;
-  border-radius: 999px;
-  font-size: 0.92rem;
-  font-weight: 600;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 0.93rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s ease;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, border-color 0.2s;
 }
 
-.btn:active {
+.btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+.btn:active:not(:disabled) {
   transform: scale(0.98);
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  border: 1px solid rgba(255, 160, 100, 0.5);
   color: #ffffff;
-  border: none;
-  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.3);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 10px 24px rgba(255, 85, 0, 0.36);
 }
 
 .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 14px 30px rgba(255, 85, 0, 0.48);
 }
 
 .btn-secondary {
-  background: var(--surface-subtle);
+  border: 1px solid var(--border);
   color: var(--text);
-  border: 1px solid rgba(249, 115, 22, 0.38);
+  background: linear-gradient(135deg, var(--c1), var(--surface));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 1px 1px 1px -0.5px var(--rim2);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  border-color: var(--orange);
-  color: var(--orange);
+  border-color: rgba(255, 85, 0, 0.45);
 }
 
+/* ---------- Разделител ---------- */
 .divider {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   margin: 0.15rem 0;
 }
 
@@ -327,133 +507,95 @@ body {
   background: var(--border);
 }
 
-/* Оранжев Swipe контрол с анимация */
+/* ---------- Liquid Glass Swipe за Демо режим ---------- */
 .swipe-track {
   position: relative;
   width: 100%;
   height: 52px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(249, 115, 22, 0.18), rgba(234, 88, 12, 0.28));
-  border: 1.5px solid rgba(249, 115, 22, 0.65);
-  overflow: hidden;
-  user-select: none;
-  touch-action: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
 }
 
 .swipe-fill {
   position: absolute;
   top: 0;
   left: 0;
-  height: 100%;
+  bottom: 0;
   width: 52px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #f97316, #ea580c);
-  opacity: 0.92;
+  background: linear-gradient(90deg, rgba(255, 85, 0, 0.34), rgba(255, 122, 51, 0.18));
   pointer-events: none;
 }
 
 .swipe-label {
   position: relative;
-  z-index: 2;
-  padding-left: 2.6rem;
-  padding-right: 1rem;
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  z-index: 1;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  padding-left: 34px;
   pointer-events: none;
-  background: linear-gradient(90deg, #fb923c 0%, #ffffff 50%, #fb923c 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: swipeShimmer 2.4s linear infinite;
-}
-
-[data-theme="light"] .swipe-label {
-  background: linear-gradient(90deg, #c2410c 0%, #f97316 50%, #c2410c 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  transition: opacity 0.15s ease;
 }
 
 .swipe-thumb {
   position: absolute;
   top: 4px;
   left: 4px;
-  z-index: 3;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #fb923c, #ea580c);
-  color: #ffffff;
+  z-index: 2;
+  cursor: grab;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: grab;
-  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.55);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    0 6px 18px rgba(255, 85, 0, 0.45);
 }
 
 .swipe-thumb:active {
   cursor: grabbing;
-  transform: scale(1.05);
-}
-
-.swipe-icon {
-  font-size: 1.05rem;
-  font-weight: 700;
-  display: inline-block;
-  animation: arrowNudge 1.4s ease-in-out infinite;
 }
 
 .swipe-track.snapping .swipe-thumb,
 .swipe-track.snapping .swipe-fill {
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.swipe-track.nudge {
-  animation: nudgeHint 0.42s ease;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .swipe-track.completed {
-  border-color: #fb923c;
-  box-shadow: 0 0 24px rgba(249, 115, 22, 0.65);
+  border-color: rgba(255, 85, 0, 0.7);
 }
 
-.swipe-track.completed .swipe-label {
-  padding-left: 0;
-  color: #ffffff;
-  background: none;
-  animation: none;
+.swipe-track.completed .swipe-fill {
+  background: linear-gradient(90deg, rgba(255, 85, 0, 0.55), rgba(255, 122, 51, 0.4));
 }
 
-.swipe-track.completed .swipe-icon {
-  animation: none;
+.swipe-track.nudge .swipe-thumb {
+  animation: swipeNudge 0.42s ease;
 }
 
-@keyframes swipeShimmer {
-  0% { background-position: 200% center; }
-  100% { background-position: -200% center; }
-}
-
-@keyframes arrowNudge {
+@keyframes swipeNudge {
   0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(4px); }
-}
-
-@keyframes nudgeHint {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(7px); }
-  60% { transform: translateX(-3px); }
+  40% { transform: translateX(14px); }
+  70% { transform: translateX(4px); }
 }
 
 @media (max-width: 440px) {
   .login-card {
-    padding: 1.75rem 1.25rem;
+    padding: 1.9rem 1.35rem 1.7rem;
+    border-radius: 24px;
   }
   .button-row {
     grid-template-columns: 1fr;
