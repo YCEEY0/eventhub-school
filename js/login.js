@@ -88,11 +88,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function showFeedback(message, type) {
+    if (!el.feedback) return;
     el.feedback.textContent = message;
     el.feedback.className = `feedback ${type}`;
   }
 
   function clearFeedback() {
+    if (!el.feedback) return;
     el.feedback.textContent = "";
     el.feedback.className = "feedback hidden";
   }
@@ -101,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     currentTheme = theme;
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
-    el.themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+    if (el.themeBtn) el.themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
   }
 
   function applyLanguage(lang) {
@@ -109,29 +111,31 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("lang", lang);
     document.documentElement.lang = lang;
 
-    el.eyebrow.textContent = t("eyebrow");
-    el.title.textContent = t("title");
-    el.subtitle.textContent = t("subtitle");
-    el.lblEmail.textContent = t("emailLabel");
-    el.lblPassword.textContent = t("passwordLabel");
-    el.passwordInput.placeholder = t("passwordPlaceholder");
-    el.btnLogin.textContent = t("loginBtn");
-    el.btnRegister.textContent = t("registerBtn");
-    el.divider.textContent = t("divider");
-    el.swipeLabel.textContent = swipeCompleted ? t("swipeDone") : t("swipeDemo");
+    if (el.eyebrow) el.eyebrow.textContent = t("eyebrow");
+    if (el.title) el.title.textContent = t("title");
+    if (el.subtitle) el.subtitle.textContent = t("subtitle");
+    if (el.lblEmail) el.lblEmail.textContent = t("emailLabel");
+    if (el.lblPassword) el.lblPassword.textContent = t("passwordLabel");
+    if (el.passwordInput) el.passwordInput.placeholder = t("passwordPlaceholder");
+    if (el.btnLogin) el.btnLogin.textContent = t("loginBtn");
+    if (el.btnRegister) el.btnRegister.textContent = t("registerBtn");
+    if (el.divider) el.divider.textContent = t("divider");
+    if (el.swipeLabel) {
+      el.swipeLabel.textContent = swipeCompleted ? t("swipeDone") : t("swipeDemo");
+    }
 
-    el.langBg.classList.toggle("active", lang === "bg");
-    el.langEn.classList.toggle("active", lang === "en");
+    el.langBg?.classList.toggle("active", lang === "bg");
+    el.langEn?.classList.toggle("active", lang === "en");
   }
 
   function setLoading(isLoading) {
-    el.btnLogin.disabled = isLoading;
-    el.btnRegister.disabled = isLoading;
+    if (el.btnLogin) el.btnLogin.disabled = isLoading;
+    if (el.btnRegister) el.btnRegister.disabled = isLoading;
   }
 
   function validateInputs() {
-    const email = el.emailInput.value.trim();
-    const password = el.passwordInput.value;
+    const email = (el.emailInput?.value || "").trim();
+    const password = el.passwordInput?.value || "";
 
     if (!email || !password) {
       showFeedback(t("errEmpty"), "error");
@@ -199,8 +203,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const track = el.swipeTrack;
     const fill = el.swipeFill;
     const thumb = el.swipeThumb;
-    const icon = thumb.querySelector(".swipe-icon");
+    if (!track || !fill || !thumb) return;
 
+    const icon = thumb.querySelector(".swipe-icon");
     const PADDING = 4;
     let isDragging = false;
     let startX = 0;
@@ -218,16 +223,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       thumb.style.transform = `translateX(${clamped}px)`;
       fill.style.width = `${clamped + thumb.offsetWidth + PADDING * 2}px`;
-      el.swipeLabel.style.opacity = String(Math.max(0.15, 1 - progress * 0.9));
+      if (el.swipeLabel) {
+        el.swipeLabel.style.opacity = String(Math.max(0.15, 1 - progress * 0.9));
+      }
       track.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
     }
 
     function resetSlider(wasJustClick) {
       track.classList.add("snapping");
       updatePosition(0);
-      el.swipeLabel.style.opacity = "1";
+      if (el.swipeLabel) el.swipeLabel.style.opacity = "1";
 
-      // Ако потребителят само кликне, леко потрепва надясно като подсказка да плъзне
       if (wasJustClick) {
         track.classList.remove("nudge");
         void track.offsetWidth;
@@ -240,12 +246,15 @@ document.addEventListener("DOMContentLoaded", () => {
       track.classList.add("snapping", "completed");
       updatePosition(maxTravel);
       fill.style.width = "100%";
-      el.swipeLabel.style.opacity = "1";
-      el.swipeLabel.textContent = t("swipeDone");
-      icon.textContent = "✓";
-sessionStorage.removeItem("eventhub_demo_events");
-localStorage.setItem("eventhub_demo", "true");
+      if (el.swipeLabel) {
+        el.swipeLabel.style.opacity = "1";
+        el.swipeLabel.textContent = t("swipeDone");
+      }
+      if (icon) icon.textContent = "✓";
+
+      sessionStorage.removeItem("eventhub_demo_events");
       localStorage.setItem("eventhub_demo", "true");
+
       setTimeout(() => {
         window.location.href = "events.html";
       }, 480);
@@ -283,7 +292,6 @@ localStorage.setItem("eventhub_demo", "true");
     thumb.addEventListener("pointerup", endDrag);
     thumb.addEventListener("pointercancel", endDrag);
 
-    // Клик върху лентата (извън плъзгача) също само подсказва да се плъзне
     track.addEventListener("click", (e) => {
       if (swipeCompleted || e.target === thumb || thumb.contains(e.target)) return;
       track.classList.remove("nudge");
@@ -292,20 +300,19 @@ localStorage.setItem("eventhub_demo", "true");
     });
   }
 
-  // Събития на останалите бутони
-  el.themeBtn.addEventListener("click", () => {
+  el.themeBtn?.addEventListener("click", () => {
     applyTheme(currentTheme === "dark" ? "light" : "dark");
   });
 
-  el.langBg.addEventListener("click", () => applyLanguage("bg"));
-  el.langEn.addEventListener("click", () => applyLanguage("en"));
+  el.langBg?.addEventListener("click", () => applyLanguage("bg"));
+  el.langEn?.addEventListener("click", () => applyLanguage("en"));
 
-  el.form.addEventListener("submit", (e) => {
+  el.form?.addEventListener("submit", (e) => {
     e.preventDefault();
     handleAuth("login");
   });
 
-  el.btnRegister.addEventListener("click", () => {
+  el.btnRegister?.addEventListener("click", () => {
     handleAuth("register");
   });
 
@@ -313,7 +320,6 @@ localStorage.setItem("eventhub_demo", "true");
   applyTheme(currentTheme);
   applyLanguage(currentLang);
 
-  // Ако вече има активна сесия -> директно към events.html
   if (sb) {
     sb.auth
       .getSession()
