@@ -181,6 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       localStorage.removeItem("eventhub_demo");
+      sessionStorage.removeItem("eventhub_demo_events");
       showFeedback(action === "register" ? t("okRegister") : t("okLogin"), "success");
 
       setTimeout(() => {
