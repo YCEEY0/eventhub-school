@@ -1,6 +1,19 @@
-/* EventHub — Визуални ефекти и жива диаграма (Apple Contrast Orange) */
+/* EventHub — Liquid Glass ефекти и жива диаграма „Събития по категория“ */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
+
+  /* 0. SVG филтър за пречупване на фона (Chrome / Edge Liquid Glass) */
+  if (!$("#lg")) {
+    document.body.insertAdjacentHTML(
+      "afterbegin",
+      `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".007 .011" numOctaves="2" seed="4" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </svg>`
+    );
+  }
 
   /* 1. Оптичен отблясък, който следва курсора върху стъклените карти */
   document.addEventListener("pointermove", (e) => {
@@ -24,7 +37,7 @@
     setTimeout(() => s.remove(), 600);
   });
 
-  /* 3. Конфети в Contrast Orange / Titanium палитра при успех */
+  /* 3. Конфети в Contrast Orange палитра при успех */
   const toast = $("#toast");
   if (toast) {
     const colors = ["#ff5500", "#ff7a33", "#f59e0b", "#ffffff", "#06b6d4"];
@@ -61,7 +74,7 @@
     }).observe(toast, { attributes: true, attributeFilter: ["class"] });
   }
 
-  /* 4. Донът-диаграма „Събития по категория“ с живи данни от Supabase */
+  /* 4. Донът-диаграма „Събития по категория“ (Supabase + Демо събития) */
   const grid = $("#events-grid");
   const host = $(".page-header");
   if (grid && host) {
@@ -70,9 +83,9 @@
     host.append(panel);
 
     const cats = [
-      ["Технологии", "#ff5500"],
-      ["Култура", "#f59e0b"],
-      ["Спорт", "#06b6d4"]
+      { key: "Технологии", aliases: ["технологии", "technology", "tech"], col: "#ff5500" },
+      { key: "Култура", aliases: ["култура", "culture"], col: "#f59e0b" },
+      { key: "Спорт", aliases: ["спорт", "sports", "sport"], col: "#06b6d4" }
     ];
 
     const draw = () => {
@@ -82,11 +95,13 @@
       const denom = total || 1;
       let acc = 0;
 
-      const rows = cats.map(([c, col]) => ({
-        col,
-        k: evs.filter((e) => e.category === c).length,
-        name: $(`.pill[data-cat="${c}"]`)?.textContent || c
-      }));
+      const rows = cats.map((c) => {
+        const count = evs.filter((e) =>
+          c.aliases.includes(String(e.category || "").trim().toLowerCase())
+        ).length;
+        const name = $(`.pill[data-cat="${c.key}"]`)?.textContent?.trim() || c.key;
+        return { col: c.col, k: count, name };
+      });
 
       const stops = rows
         .map((r) => {
@@ -98,7 +113,7 @@
 
       panel.innerHTML = `
         <div class="donut-wrap">
-          <div class="donut" style="background:conic-gradient(${stops}, rgba(148,163,184,0.25) ${acc}% 100%)"></div>
+          <div class="donut" style="background:conic-gradient(${stops}, rgba(148,163,184,0.22) ${acc}% 100%)"></div>
           <b>${total}<small>${bg ? "събития" : "events"}</small></b>
         </div>
         <div>
@@ -108,6 +123,11 @@
     };
 
     window.addEventListener("eventhub:update", draw);
+    new MutationObserver(draw).observe(grid, { childList: true });
+    new MutationObserver(draw).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"]
+    });
     draw();
   }
 })();
